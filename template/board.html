@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#16181d;--mu:#6b7280;--blue:#2f5bff;--pur:#7a4dff;--grn:#14a05a;--red:#e5484d;--amb:#f2a516;--mono:"SF Mono","JetBrains Mono","DejaVu Sans Mono",monospace}
+body{width:1080px;height:1440px;overflow:hidden;font-family:"PingFang SC","Inter","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#f6f6f3}
+#view{position:absolute;left:0;top:0;width:1080px;height:1150px;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:2160px;height:2800px;transform-origin:0 0}
+.el{position:absolute;opacity:0}
+.box{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:7px 8px 0 #dcdfe5;padding:26px 30px}
+.hd{position:absolute;left:-3px;top:-46px;padding:6px 18px;border:3px solid currentColor;border-bottom:none;border-radius:12px 12px 0 0;background:#fff;font-size:26px;font-weight:900;white-space:nowrap}
+.t1{font-size:58px;font-weight:900;letter-spacing:-.5px}
+.t2{font-size:32px;color:var(--mu);font-weight:600;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border-radius:999px;font-size:26px;font-weight:800}
+.row{display:flex;align-items:center;gap:22px;height:96px}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--blue);flex:none}
+.rt{font-size:34px;font-weight:800}.rs{font-family:var(--mono);font-size:24px;color:#475569;margin-left:auto}
+#bar{position:absolute;left:0;top:1150px;width:1080px;height:290px;background:#fff;border-top:1px solid #e5e7eb}
+#sub{position:absolute;left:56px;top:62px;width:710px;font-size:46px;font-weight:800;line-height:1.38}
+#face{position:absolute;left:800px;top:25px;width:240px;height:240px;border-radius:50%;background:#eceef2;border:6px solid var(--blue);display:flex;align-items:center;justify-content:center;color:#a3aab6;font-size:24px}
+svg.ln{position:absolute;left:0;top:0;overflow:visible}
+</style></head><body>
+<div id="view"><div id="world">
+ <!-- s0 题目 -->
+ <div class="el" data-in="0" style="left:0;width:2160px;top:190px;text-align:center">
+  <span class="chip" style="background:#e9eeff;color:var(--blue)">面试官问</span>
+  <div style="font-size:104px;font-weight:900;letter-spacing:-2px;margin-top:30px">Agent 怎么做评测<span style="display:inline-flex;width:96px;height:96px;margin-left:14px;border-radius:50%;background:#ffd84d;font-size:66px;align-items:center;justify-content:center;vertical-align:12px">?</span></div>
+ </div>
+ <!-- s1 轨迹评测 -->
+ <div class="el box" data-in="1" style="left:770px;top:560px;width:620px;text-align:center;color:var(--ink)">
+  <div class="t1" style="font-size:64px">轨迹评测</div><div class="t2" style="font-family:var(--mono)">Trajectory Evaluation</div></div>
+ <!-- s2 目标 -->
+ <svg class="ln el" data-in="2" width="2160" height="2800"><path class="draw" d="M1080 770 V 880" stroke="#16181d" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+  <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16181d"/></marker></defs></svg>
+ <div class="el box" data-in="2" style="left:700px;top:910px;width:760px;color:var(--red);border-color:var(--red)"><div class="hd">核心目标</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:26px;color:var(--ink)">
+   <span class="chip" style="background:#fdecec;color:var(--red);font-size:34px">✗ 坏结果</span>
+   <span style="font-size:44px;color:var(--red);font-weight:900">→</span>
+   <span class="t1" style="font-size:44px">归因到具体环节</span></div></div>
+ <!-- s3 三块 -->
+ <svg class="ln el" data-in="3" width="2160" height="2800"><g stroke="#16181d" stroke-width="4" fill="none">
+  <path class="draw" d="M1080 1060 V1140 H430 V1250" marker-end="url(#ah)"/><path class="draw" d="M1080 1060 V1250" marker-end="url(#ah)"/><path class="draw" d="M1080 1140 H1730 V1250" marker-end="url(#ah)"/></g></svg>
+ <div class="el box" data-in="3" data-at="链路追踪" style="left:160px;top:1290px;width:540px;color:var(--blue);border-color:var(--blue)"><div class="hd">01</div><div class="t1" style="color:var(--ink)">链路追踪</div><div class="t2">trace ID · 完整轨迹</div></div>
+ <div class="el box" data-in="3" data-at="分层指标" style="left:810px;top:1290px;width:540px;color:var(--pur);border-color:var(--pur)"><div class="hd">02</div><div class="t1" style="color:var(--ink)">分层指标</div><div class="t2">结果层 · 过程层</div></div>
+ <div class="el box" data-in="3" data-at="评估和归因闭环" style="left:1460px;top:1290px;width:540px;color:var(--grn);border-color:var(--grn)"><div class="hd">03</div><div class="t1" style="color:var(--ink)">评估和归因闭环</div><div class="t2">评测集 · 打分 · 回归</div></div>
+ <!-- s5..: 链路追踪展开 -->
+ <div class="el" id="panel" data-in="5" style="left:160px;top:1500px;width:540px;height:200px;border:3px dashed #9fb3ff;border-radius:22px;background:#fbfcff"></div>
+ <div class="el chip" data-in="5" style="left:200px;top:1530px;background:#e9eeff;color:var(--blue);font-family:var(--mono);font-size:28px">trace_id · 7f3a9c</div>
+ <div class="el" data-in="5" style="left:210px;top:1630px;width:6px;height:0px;background:#c9d4ff" id="spine"></div>
+ <div class="el row" data-in="6" data-at="用户输入" style="left:200px;top:1620px;width:470px"><i class="dot"></i><span class="rt">用户输入</span></div>
+ <div class="el row" data-in="6" data-at="意图识别" style="left:200px;top:1716px;width:470px"><i class="dot"></i><span class="rt">意图识别</span></div>
+ <div class="el row" data-in="6" data-at="任务规划" style="left:200px;top:1812px;width:470px"><i class="dot"></i><span class="rt">任务规划</span></div>
+ <div class="el row" data-in="7" style="left:200px;top:1908px;width:470px"><i class="dot"></i><span class="rt">工具调用</span><span class="rs">入参 → 返回</span></div>
+ <div class="el row" data-in="7" data-at="中间产物" style="left:200px;top:2004px;width:470px"><i class="dot" style="background:#94a3b8"></i><span class="rt" style="color:#475569">中间产物</span></div>
+ <div class="el row" data-in="8" style="left:200px;top:2100px;width:470px"><i class="dot"></i><span class="rt">交付结果</span></div>
+ <div class="el row" data-in="8" data-at="用户反馈" style="left:200px;top:2196px;width:470px"><i class="dot" style="background:var(--grn)"></i><span class="rt">用户反馈</span></div>
+ <div class="el" data-in="8" data-at="采用" style="left:250px;top:2296px;display:flex;gap:12px"><span class="chip" style="background:#e5f6ec;color:var(--grn)">采用</span><span class="chip" style="background:#fff3dc;color:#b7791f">修改</span><span class="chip" style="background:#fdecec;color:var(--red)">放弃</span></div>
+ <!-- s9 标准：回放 -->
+ <div class="el chip" data-in="9" style="left:520px;top:2120px;background:#fdecec;color:var(--red);font-size:28px">✗ 坏结果</div>
+ <svg class="ln el" data-in="9" data-d="8" width="2160" height="2800"><path class="draw" d="M740 2140 C 820 2140 820 1660 740 1660" stroke="#e5484d" stroke-width="5" fill="none" stroke-dasharray="2 0" marker-end="url(#ahr)"/>
+  <defs><marker id="ahr" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e5484d"/></marker></defs></svg>
+ <div class="el" data-in="9" data-at="整条链路" style="left:830px;top:1830px"><span class="chip" style="background:#e5f6ec;color:var(--grn);font-size:32px">✓ 整条链路可回放</span></div>
+ <!-- s10 总览 -->
+ <div class="el" data-in="10" style="left:830px;top:1560px;width:1170px;height:820px;border:3px dashed #d6d9e0;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#a3aab6;font-size:34px;font-weight:700">分层指标 / 闭环 … 接着往下长</div>
+</div></div>
+<div id="bar"><div id="sub"></div><div id="face">真人</div></div>
+<script>
+const SUB=['面试官问：<b>Agent 怎么做评测？</b>','我的做法是<b style="color:#2f5bff">轨迹评测</b>。','核心目标是：出了坏结果，<br>能归因到 Agent <b style="color:#e5484d">具体哪个环节</b>。','具体分三块：链路追踪、<br>分层指标、评估和归因闭环。','第一块，<b style="color:#2f5bff">链路追踪</b>。','每个任务分配一个 trace ID，<br>记录完整轨迹。','包括用户输入、意图识别、<br>任务规划，','每次工具调用的入参和返回、<br>中间产物，','最后是交付结果和用户反馈：<br>采用、修改，还是放弃。','标准是：任何一条坏结果，都能<br>完整回放出从输入到交付的整条链路。','（整张图继续往下长）'];
+// 每句镜头：[中心x, 中心y, 缩放, 可选：说到哪个词才动]
+const CAM=[[1080,330,.95],[1080,560,.9],[1080,800,.85],[1080,1130,.5],[430,1370,1.1],[430,1560,1.05],[430,1720,1.0],[430,1880,1.0],[430,2080,1.0],[560,1960,.62],[1080,1450,.38]];
+const DUR=3.0, N=SUB.length;
+// ---- 时间轴 ----
+// 没录音：每句 DUR 秒。有录音：页面加载前注入 window.TIMING=[{start,end},...]（每句开口/收口秒数，来自对齐结果）。
+const TM=window.TIMING||null;
+const st=i=>TM?TM[i].start:i*DUR, en=i=>TM?TM[i].end:(i+1)*DUR-0.4;
+const TOTAL=TM?TM[N-1].end+0.8:N*DUR;
+const plain=i=>SUB[i].replace(/<[^>]+>/g,'').replace(/\s/g,'');
+// 按字卡点：这句里说到 word 的时刻 ≈ 开口 + 本句时长 × (word 前面的字数 / 本句总字数)
+// 人声停顿已剪掉，一句之内语速基本均匀，误差约 0.2s；以后要更准可换成逐字时间戳。
+function at(i,word){const p=plain(i),k=p.indexOf(word);if(!word||k<0)return st(i);return st(i)+(en(i)-st(i))*k/p.length;}
+const idx=t=>{let i=0;while(i<N-1&&t>=st(i+1))i++;return i;};
+const camAt=i=>i==0?0:Math.max(st(i),at(i,CAM[i][3])-0.2);
+const els=[...document.querySelectorAll('.el')];
+els.forEach(e=>{e.querySelectorAll('.draw').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.dataset.L=L;});
+ const k=+e.dataset.in;e._t=(e.dataset.at?at(k,e.dataset.at):st(k)+0.35)+(+e.dataset.d||0)/30;});
+const ease=x=>x<0?0:x>1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const out=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function cam(t){let i=0;while(i<N-1&&t>=camAt(i+1))i++;const p=ease((t-camAt(i))/0.7);const a=CAM[Math.max(0,i-1)],b=CAM[i];
+ return i==0?b:[a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p,a[2]+(b[2]-a[2])*p];}
+window.render=function(t){
+ const [cx,cy,s]=cam(t);document.getElementById('world').style.transform=`translate(${540-cx*s}px,${575-cy*s}px) scale(${s})`;
+ const i=idx(t);document.getElementById('sub').innerHTML=SUB[i];
+ els.forEach(e=>{const lt=t-e._t;const p=out(lt/0.45);
+  e.style.opacity=p; if(!e.matches('svg'))e.style.transform=`translateY(${(1-p)*24}px)`;
+  e.querySelectorAll('.draw').forEach(q=>{q.style.strokeDashoffset=q.dataset.L*(1-out(lt/0.6));});});
+ // 按句变化的尺寸（本例：虚线面板变高、时间线竖条变长）
+ const H=[200,200,200,200,200,200,410,600,900,900,900];const hp=ease((t-st(i))/0.6);const h0=H[Math.max(0,i-1)],h1=H[i];
+ document.getElementById('panel').style.height=(h0+(h1-h0)*hp)+'px';
+ document.getElementById('spine').style.height=Math.max(0,Math.min(1,(t-st(6))/(st(9)-st(6))))*640+'px';
+};
+// 轻音效用的事件表：元素出现=pop，箭头描线=draw，镜头大挪动=whoosh（template/sfx.py 读它）
+window.EVENTS=function(){const ev=[];
+ els.forEach(e=>ev.push({t:e._t,kind:e.matches('svg')||e.querySelector('.draw')?'draw':'pop'}));
+ for(let i=1;i<N;i++){const a=CAM[i-1],b=CAM[i];if(Math.hypot(a[0]-b[0],a[1]-b[1])>250||Math.abs(a[2]-b[2])>.15)ev.push({t:camAt(i),kind:'whoosh'});}
+ ev.sort((x,y)=>x.t-y.t);const outv=[];ev.forEach(x=>{const l=outv[outv.length-1];if(!(l&&l.kind==x.kind&&x.t-l.t<0.12))outv.push(x);});
+ return {total:TOTAL,n:N,events:outv};};
+render(0);
+</script></body></html>

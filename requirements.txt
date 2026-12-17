@@ -1,0 +1,7 @@
+playwright
+pillow
+numpy
+imageio-ffmpeg
+
+# Optional automatic transcription on Apple Silicon: pip install mlx-audio
+# Alignment and final mixing also require system ffmpeg and ffprobe.
