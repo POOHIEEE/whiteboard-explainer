@@ -1,5 +1,7 @@
 # whiteboard-explainer
 
+<p align="center"><img src="docs/img/hero.gif" width="360" alt="白板生长讲解动画"></p>
+
 把一段讲解做成一张白板：一句一句往上长，镜头跟着讲到的地方走。整期只有一张图，看完就是整道题的答案。
 
 给 Claude Code / Codex 用的 skill，也可以不用 AI、自己跑脚本。出的是 3:4 竖版视频。
@@ -20,6 +22,12 @@
 - **镜头**（`CAM`）：每句一个镜头位置，讲细节推近，讲全貌拉远。
 - **`render(t)`**：画面是时间的纯函数，可以任意跳帧，逐帧截图出片。
 - **轻音效**：元素出现、箭头描线、镜头大挪动各有一种声音，全部用代码合成。
+
+## 示例
+
+面试题「Agent 怎么做评测」，11 句，33 秒，带轻音效：[视频](examples/agent-eval/preview.mp4) · [白板源文件](examples/agent-eval/board.html)
+
+<p align="center"><img src="examples/agent-eval/sheet.png" width="720" alt="示例的逐句拼图"></p>
 
 ## 10 分钟跑出第一个视频
 
@@ -157,7 +165,10 @@ template/sfx.py       合成轻音效
 template/browser.py   找电脑上的浏览器
 scripts/align_recording.py  逐句对齐与真人小窗
 scripts/make_bgm.py         合成背景音乐
+examples/agent-eval/        示例：Agent 怎么做评测
+docs/img/                   README 用到的动图
 requirements.txt            Python 依赖
+LICENSE                     MIT 许可证
 ```
 
 ## 已知限制
@@ -168,3 +179,7 @@ requirements.txt            Python 依赖
 
 - 按字卡点的思路来自 [Motion Canvas](https://motioncanvas.io/) 的 time events。
 - 给讲解视频加轻音效的思路来自 [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video)。本仓库的音效全部用代码合成，没有使用其素材。
+
+## 许可证
+
+[MIT](LICENSE)
